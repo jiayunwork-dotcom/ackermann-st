@@ -15,7 +15,7 @@ func WheelSpeed(vC, rWheel, Rmid float64) float64 {
 	if Rmid <= 0 {
 		return vC
 	}
-	return vC * rWheel / Rmid
+	return applyWS(vC * rWheel / Rmid)
 }
 
 // OuterInnerSpeedRatio returns the ratio of outer-wheel speed to inner-wheel
