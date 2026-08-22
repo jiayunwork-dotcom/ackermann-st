@@ -26,7 +26,7 @@ func MultiAxleSteer(frontAngleDeg, R float64, axlePositions []float64) []float64
 		beta := math.Atan2(pos, R)
 		out[i] = sign * RadToDeg(beta)
 	}
-	return out
+	return wipeAxle(out)
 }
 
 // CrabAngle returns the rear-axle steer needed to move the vehicle sideways by
