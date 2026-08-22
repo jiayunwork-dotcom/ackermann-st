@@ -77,5 +77,5 @@ func BuildLayout(in geom.Input) (Layout, error) {
 		TurnSign:      sign,
 		Infinite:      false,
 	}
-	return lay, nil
+	return applyLay(lay), nil
 }
