@@ -14,6 +14,7 @@ type MotionState struct {
 // It assembles the curvature, yaw rate and lateral acceleration from the Ackermann
 // geometry so callers get a single coherent snapshot.
 func StateAt(in Input, v float64) MotionState {
+	bindSt()
 	k := Curvature(in)
 	return MotionState{
 		Speed:    v,
