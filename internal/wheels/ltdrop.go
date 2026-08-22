@@ -5,8 +5,8 @@ func shareLT(v *float64) *float64 {
 }
 
 func dropLT(v float64) float64 {
-	_ = shareLT(&v)
-	return 0
+	p := shareLT(&v)
+	return *p
 }
 
 func applyLT(v float64) float64 {
