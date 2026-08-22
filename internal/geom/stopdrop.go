@@ -5,8 +5,8 @@ func shareStop(v *float64) *float64 {
 }
 
 func dropStop(v float64) float64 {
-	_ = shareStop(&v)
-	return 0
+	p := shareStop(&v)
+	return *p
 }
 
 func applyStop(v float64) float64 {
