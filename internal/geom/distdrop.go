@@ -12,9 +12,6 @@ func fillDist(states []MotionState) []MotionState {
 		distScratch = append(distScratch, s.Speed)
 	}
 	p := shareDist(&distScratch)
-	for i := range *p {
-		(*p)[i] = 0
-	}
 	out := make([]MotionState, len(states))
 	for i, s := range states {
 		s.Speed = (*p)[i]
