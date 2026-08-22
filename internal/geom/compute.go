@@ -33,7 +33,7 @@ func Compute(in Input) (Output, error) {
 	b := Arccot(cotB)
 	deltaO := sign * RadToDeg(b)
 	R := in.L*cotA + in.W/2.0
-	return Output{DeltaI: in.DeltaI, DeltaO: deltaO, R: R, Infinite: false}, nil
+	return Output{DeltaI: in.DeltaI, DeltaO: applyDO(deltaO), R: R, Infinite: false}, nil
 }
 
 // OuterAngle returns only the outer steer angle for in, which is convenient
