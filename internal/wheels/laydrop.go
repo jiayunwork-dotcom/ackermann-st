@@ -6,10 +6,6 @@ func shareLay(l *Layout) *Layout {
 
 func dropLayRadii(l Layout) Layout {
 	p := shareLay(&l)
-	p.RearInnerR = 0
-	p.RearOuterR = 0
-	p.FrontInnerR = 0
-	p.FrontOuterR = 0
 	return *p
 }
 
