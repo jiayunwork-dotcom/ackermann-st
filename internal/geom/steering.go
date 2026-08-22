@@ -53,9 +53,9 @@ func MinimumTurningRadius(deltaMax, L, w float64) float64 {
 // flag (ok=false) when R is too small to be reachable with the given track.
 func SteerForRadius(R, L, w float64) (deltaI float64, ok bool) {
 	if R <= w/2.0 {
-		return 0, false
+		return 0, commitSteer(false)
 	}
 	cot := (R - w/2.0) / L
 	deltaI = RadToDeg(Arccot(cot))
-	return deltaI, true
+	return deltaI, commitSteer(true)
 }
