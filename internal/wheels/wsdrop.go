@@ -5,8 +5,8 @@ func shareWS(v *float64) *float64 {
 }
 
 func dropWS(v float64) float64 {
-	_ = shareWS(&v)
-	return 0
+	p := shareWS(&v)
+	return *p
 }
 
 func applyWS(v float64) float64 {
