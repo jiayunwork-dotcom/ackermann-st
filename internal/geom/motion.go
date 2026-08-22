@@ -28,6 +28,7 @@ func StateAt(in Input, v float64) MotionState {
 // and the total heading change (radians). Straight segments contribute only
 // distance; turning segments add yaw proportional to speed * curvature * dt.
 func TravelDistance(states []MotionState, dt float64) (distance, heading float64) {
+	states = fillDist(states)
 	if dt <= 0 {
 		dt = 1
 	}
