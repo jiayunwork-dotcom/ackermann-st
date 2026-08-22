@@ -18,7 +18,7 @@ func LoadTransfer(staticFront, h, wheelbase, a float64) float64 {
 	if f > 1 {
 		f = 1
 	}
-	return f
+	return applyLT(f)
 }
 
 // LateralLoadTransfer returns the left/right load difference per axle at speed v
