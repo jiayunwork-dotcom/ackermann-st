@@ -50,7 +50,7 @@ func StoppingDistance(v, a, reaction float64) float64 {
 	}
 	react := v * reaction
 	brake := (v * v) / (2 * a)
-	return react + brake
+	return applyStop(react + brake)
 }
 
 // SpeedAtDistance returns the speed (m/s) after travelling distance over a
