@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阿克曼转向几何 · Ackermann Steering</title>
+<style>
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; background: #f5f6f8; color: #1a1a1a; }
+  .card { max-width: 860px; margin: 24px auto; background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 2px    10px rgba(0,0,0,.08); }
+  h1 { font-size: 20px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin: 12px 0; }
+  .field { display: flex; flex-direction: column; font-size: 13px; }
+  input { width: 100px; padding: 6px; border: 1px solid #ccc; border-radius: 6px; }
+  button { padding: 8px 14px; background: #c0392b; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+  .result { margin-top: 12px; font-size: 15px; font-weight: 600; color: #c0392b; }
+  svg { width: 100%; height: 360px; background: #fff; border: 1px solid #e2e6ea; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>阿克曼转向几何</h1>
+  <p>输入轴距 L、轮距 W 与内侧转角 δi，计算外侧转角 δo 与转弯半径 R（单位：米 / 度）。</p>
+  <div class="row">
+    <div class="field">轴距 L<input id="L" type="number" value="2.7" step="0.1"></div>
+    <div class="field">轮距 W<input id="W" type="number" value="1.5" step="0.1"></div>
+    <div class="field">内侧转角 δi<input id="deltaI" type="number" value="30"></div>
+    <button id="solve">计算</button>
+  </div>
+  <div class="result" id="out"></div>
+  <svg id="svg" viewBox="-3 3 6 6"></svg>
+</div>
+<script>
+async function solve() {
+  const body = {L: parseFloat(document.getElementById('L').value),
+                W: parseFloat(document.getElementById('W').value),
+                DeltaI: parseFloat(document.getElementById('deltaI').value)};
+  const r = await fetch('/api/steer', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+  const data = await r.json();
+  if (data.error) { document.getElementById('out').textContent = "错误: " + data.error; return; }
+  document.getElementById('out').textContent =
+    `δo = ${data.DeltaO.toFixed(3)}°, R = ${data.Infinite ? "∞ (直线)" : data.R.toFixed(3)+" m"}`;
+  draw(body, data);
+}
+function draw(inp, out) {
+  const svg = document.getElementById('svg');
+  const L=inp.L, W=inp.W;
+  let s = `<line x1="-3" y1="0" x2="3" y2="0" stroke="#888"/>`;
+  s += `<line x1="0" y1="-3" x2="0" y2="3" stroke="#888"/>`;
+  // rear axle
+  s += `<line x1="${-W/2}" y1="0" x2="${W/2}" y2="0" stroke="#333" stroke-width="4"/>`;
+  // front axle at x=L
+  const di = inp.DeltaI*Math.PI/180, d = document.createElementNS("http://www.w3.org/2000/svg","g");
+  // inner wheel direction
+  const si = Math.sin(di), ci = Math.cos(di);
+  s += `<line x1="0" y1="${W/2}" x2="${L*ci}" y2="${W/2 - L*si}" stroke="#c0392b" stroke-width="4"/>`;
+  const do_ = out.DeltaO*Math.PI/180, co = Math.cos(do_), so = Math.sin(do_);
+  s += `<line x1="0" y1="${-W/2}" x2="${L*co}" y2="${-W/2 - L*so}" stroke="#4aa3ff" stroke-width="4"/>`;
+  svg.innerHTML = s;
+}
+document.getElementById('solve').onclick = solve;
+solve();
+</script>
+</body>
+</html>
