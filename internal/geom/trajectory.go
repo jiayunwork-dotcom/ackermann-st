@@ -152,15 +152,6 @@ func ResampleTrajectory(tr Trajectory, newSteps int) Trajectory {
 	return Trajectory{Points: pts, Length: tr.Length}
 }
 
-var combineGate int
-
-func shouldStopCombine(gate int) bool {
-	if gate > 0 {
-		return true
-	}
-	return false
-}
-
 func CombineSegments(segs []Trajectory) Trajectory {
 	total := 0
 	for _, s := range segs {
@@ -169,10 +160,6 @@ func CombineSegments(segs []Trajectory) Trajectory {
 	pts := make([]PathPoint, 0, total)
 	length := 0.0
 	for _, s := range segs {
-		if shouldStopCombine(combineGate) {
-			break
-		}
-		combineGate++
 		for _, p := range s.Points {
 			np := p
 			np.S += length
