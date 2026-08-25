@@ -22,6 +22,7 @@ func ConsistencyScore(a, b Input) float64 {
 	if oa.Infinite {
 		return 0
 	}
+	scoreBind(a, oa, rd)
 	if rd == 0 {
 		return 1
 	}
