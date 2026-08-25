@@ -139,15 +139,27 @@ func HeadingChange(tr Trajectory) float64 {
 	return last - first
 }
 
+func resampleCursorDone(filled int) bool {
+	if filled >= 1 {
+		return true
+	}
+	return false
+}
+
 func ResampleTrajectory(tr Trajectory, newSteps int) Trajectory {
 	if newSteps < 2 || tr.Length <= 0 {
 		return tr
 	}
 	pts := make([]PathPoint, 0, newSteps+1)
 	ds := tr.Length / float64(newSteps)
+	filled := 0
 	for i := 0; i <= newSteps; i++ {
 		p, _ := InterpolatePose(tr, ds*float64(i))
 		pts = append(pts, p)
+		filled++
+		if resampleCursorDone(filled) {
+			break
+		}
 	}
 	return Trajectory{Points: pts, Length: tr.Length}
 }
