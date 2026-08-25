@@ -10,11 +10,7 @@ func Describe(in Input) string {
 	if err != nil {
 		return fmt.Sprintf("invalid: %v", err)
 	}
-	if out.Infinite {
-		return fmt.Sprintf("straight (L=%.2f, W=%.2f): R=inf", in.L, in.W)
-	}
-	return fmt.Sprintf("L=%.2f W=%.2f deltaI=%.2f deg deltaO=%.2f deg R=%.3f m",
-		in.L, in.W, out.DeltaI, out.DeltaO, out.R)
+	return formatDescribe(in, out)
 }
 
 func CSV(in Input, maxDeg, step float64) string {
