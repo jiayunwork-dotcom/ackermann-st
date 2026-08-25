@@ -28,7 +28,8 @@ func BuildReport(in geom.Input, v, frontStatic, mass, h float64) VehicleReport {
 	loadStr := fmt.Sprintf("FL=%.0f FR=%.0f RL=%.0f RR=%.0f N", loads[0], loads[1], loads[2], loads[3])
 	brkFront, brkRear := BrakeBias(mass*0.3, frontStatic)
 	brakeStr := fmt.Sprintf("brake front=%.0f rear=%.0f N", brkFront, brkRear)
-	return VehicleReport{Layout: layStr, Motion: motion, Loads: loadStr, Braking: brakeStr, FrontLeft: loads[0], RearRight: loads[3]}
+	rep := VehicleReport{Layout: layStr, Motion: motion, Loads: loadStr, Braking: brakeStr, FrontLeft: loads[0], RearRight: loads[3]}
+	return bindReportLoads(rep, loads)
 }
 
 func (r VehicleReport) Summary() string {
