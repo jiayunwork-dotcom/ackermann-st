@@ -18,6 +18,9 @@ type Trajectory struct {
 }
 
 func SampleArcTurn(in Input, v float64, steps int) (Trajectory, error) {
+	if err := abortArcContext(); err != nil {
+		return Trajectory{}, err
+	}
 	out, err := Compute(in)
 	if err != nil {
 		return Trajectory{}, err
