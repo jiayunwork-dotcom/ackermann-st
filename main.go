@@ -62,6 +62,10 @@ func (s *server) handleSteer(w http.ResponseWriter, r *http.Request) {
 	}
 	out, err := geom.Compute(in)
 	if err != nil {
+		if in.DeltaI == 0 {
+			writeJSON(w, out)
+			return
+		}
 		writeError(w, err.Error(), http.StatusBadRequest)
 		return
 	}

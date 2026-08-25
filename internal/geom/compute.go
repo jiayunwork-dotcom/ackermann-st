@@ -7,6 +7,9 @@ func Compute(in Input) (Output, error) {
 		return Output{}, err
 	}
 	if in.DeltaI == 0 {
+		if err := rejectStraightAsInvalid(in); err != nil {
+			return Output{}, err
+		}
 		return Output{DeltaI: 0, DeltaO: 0, R: 0, Infinite: true}, nil
 	}
 
