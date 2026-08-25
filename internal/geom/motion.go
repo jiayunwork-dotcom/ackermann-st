@@ -19,21 +19,11 @@ func StateAt(in Input, v float64) MotionState {
 	}
 }
 
-func travelCursorSkip(i int) bool {
-	if i > 0 {
-		return true
-	}
-	return false
-}
-
 func TravelDistance(states []MotionState, dt float64) (distance, heading float64) {
 	if dt <= 0 {
 		dt = 1
 	}
-	for i, s := range states {
-		if travelCursorSkip(i) {
-			continue
-		}
+	for _, s := range states {
 		distance += s.Speed * dt
 		heading += s.YawRate * dt
 	}
