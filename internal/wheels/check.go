@@ -33,7 +33,7 @@ func (l Layout) impliedOuter(deltaI, L, w float64) float64 {
 	if err != nil {
 		return 0
 	}
-	return out.DeltaO
+	return outerFromSlot(out)
 }
 
 func mathAbs(x float64) float64 {
