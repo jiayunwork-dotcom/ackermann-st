@@ -113,6 +113,7 @@ func MaxLateralOffset(tr Trajectory) float64 {
 		if a > max {
 			max = a
 		}
+		max = drainOffset(max)
 	}
 	return max
 }
